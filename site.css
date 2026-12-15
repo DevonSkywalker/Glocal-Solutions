@@ -206,6 +206,50 @@ figcaption{margin-top:.7rem;color:var(--soft);font-size:.9375rem;max-width:40rem
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
+/* The two drawings of how Glocal Solutions would work. They were drawn by this project for the Glocal Solutions page
+   of the Centricity site and are copied from there by make_drawings.py; here they wear this site's colours.
+   Each is 344 units wide, so at phone width it sits close to its drawn size. */
+.dg{margin:0}
+.dg .plate{margin-top:0;padding:1.1rem .5rem .9rem}
+.dg svg{display:block;width:100%;max-width:25rem;height:auto;margin-inline:auto}
+.dg text{font-family:var(--font);fill:var(--ink)}
+.dg .acc{fill:var(--land)}
+.dg .mut{fill:var(--soft)}
+.dg .ring,.dg .fring{fill:var(--paper);stroke:var(--land)}
+.dg .outline{fill:none;stroke:var(--soft);stroke-width:1.2;opacity:.55}
+.dg .idea{fill:var(--paper);stroke:var(--land);stroke-dasharray:5 4}
+.dg .spk{stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;opacity:.55}
+.dg .dot{fill:var(--ink)}
+.dg .dot-o{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}
+.dg .dash{stroke-dasharray:3 3}
+.dg .chk{fill:var(--paper);stroke:var(--gold);stroke-width:2}
+.dg .flow{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.dg .arw{fill:var(--ink)}
+.dg .box{fill:var(--night)}
+.dg .box-t{fill:var(--name)}
+.dg .fund{fill:var(--paper)}
+/* home: the first drawing beside a few words */
+.how-home{display:grid;gap:1.5rem}
+/* About: on a phone each drawing comes before its words; on a wide screen the two stand side by side above them */
+.sec--how > * + *{margin-top:1rem}
+.sec--how > .dg{margin-top:1.5rem}
+/* phones: the drawing reaches a little past the text column, so its smallest words stay near 10 px */
+@media (max-width:30rem){.dg{margin-inline:-.75rem}.dg .plate{padding:.9rem .15rem .7rem}}
+@media (min-width:58rem){
+  .how-home{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2.75rem;align-items:center}
+  /* wide: the two drawings side by side under the heading, then the words */
+  .sec--how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.75rem}
+  .sec--how > h2,.sec--how > .text{grid-column:1 / -1}
+  .sec--how > h2{grid-row:1}
+  .sec--how > .dg{grid-row:2;margin-top:1.25rem;display:grid}
+  .sec--how > .dg .plate{display:grid;align-items:center}
+  .sec--how > .dg:first-of-type{grid-column:1}
+  .sec--how > .dg:last-of-type{grid-column:2}
+  .sec--how > .w1{grid-row:3;margin-top:1.75rem}
+  .sec--how > .w2{grid-row:4}
+  .sec--how > .w3{grid-row:5}
+}
+
 /* ---------- about: the three as one picture, beside the words ----------
    Added to site.css only where the build places the Trinity Venn diagram (see TRINITY_PICTURE in build_site.py).
    The picture is a dark card, 4:5, on its own ground #0A1019. Narrow screens: the line, the picture, the three
