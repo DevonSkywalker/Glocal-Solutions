@@ -1,0 +1,187 @@
+/* Glocal Solutions (glocalsolutions.one)
+   Colours measured from the logo: its night sky, ocean, land, rim and lotus gold, on white pages.
+   Type: Poppins, the face of the logo's name. Layout: a night band that holds the turning logo,
+   a white page that rises into it like a horizon, one reading column, pictures set wide. */
+@font-face{font-family:Poppins;font-weight:300;font-style:normal;font-display:swap;src:url(fonts/poppins-light.woff) format("woff")}
+@font-face{font-family:Poppins;font-weight:400;font-style:normal;font-display:swap;src:url(fonts/poppins-regular.woff) format("woff")}
+@font-face{font-family:Poppins;font-weight:500;font-style:normal;font-display:swap;src:url(fonts/poppins-medium.woff) format("woff")}
+
+:root{
+  --night-top:#070D18; --night:#0C1626;      /* the logo's sky */
+  --ocean:#162D4B; --land:#365E85;           /* the globe */
+  --ice:#CFDDEC; --name:#E2EAF5;             /* the rim, and the name under the logo */
+  --glow:#FFE0A5; --gold:#D9A441;            /* the lotus, and a deeper gold for marks on white */
+  --ink:#10203A; --soft:#4A5B73;             /* text */
+  --paper:#FFFFFF; --mist:#F1F5FA; --line:#DCE5EF;
+  --font:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-weight:400;font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img,svg,video{max-width:100%}
+img{height:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-weight:500;line-height:1.2;color:var(--ocean);text-wrap:balance}
+a{color:var(--land);text-decoration-thickness:.07em;text-underline-offset:.22em}
+a:hover{color:var(--ocean)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
+.band :focus-visible,.foot :focus-visible{outline-color:var(--glow)}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:5;background:var(--paper);color:var(--ocean);padding:.6rem 1rem;border-radius:.5rem}
+.skip:focus{top:1rem}
+.wrap{width:min(100% - 2.5rem,62rem);margin-inline:auto}
+
+/* ---------- the night band and the turning logo ---------- */
+.band{--arc:2.25rem;position:relative;overflow:hidden;color:var(--ice);background:linear-gradient(180deg,var(--night-top),var(--night));padding:1.1rem 0 calc(var(--arc) + 1.5rem)}
+.band::after{content:"";position:absolute;left:-7%;right:-7%;bottom:calc(var(--arc) * -1);height:calc(var(--arc) * 2);border-radius:50%;background:var(--paper);box-shadow:0 0 0 1.5px rgba(207,221,236,.85),0 0 30px 5px rgba(126,168,214,.32)}
+.band a{color:inherit}
+
+.globe{position:relative;display:block;flex:none;aspect-ratio:1;border-radius:50%;background:var(--ocean)}
+.globe img,.globe video{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
+.globe video{-webkit-clip-path:circle(50%);clip-path:circle(50%);pointer-events:none}
+.globe--hero{width:min(70vw,21rem);margin-inline:auto;box-shadow:0 0 26px 3px rgba(140,176,218,.30),0 0 84px 16px rgba(140,176,218,.10)}
+.globe--mark{width:4.75rem;box-shadow:0 0 10px 1px rgba(140,176,218,.32)}
+
+.nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:1.15rem;font-size:.9375rem}
+.nav a{display:block;padding:.3rem 0;text-decoration:none;border-bottom:2px solid transparent;width:max-content}
+.nav a:hover{color:#fff;border-bottom-color:rgba(207,221,236,.55)}
+.nav a[aria-current=page]{color:#fff;border-bottom-color:var(--glow)}
+
+.lockup{display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-items:center}
+.lockup .globe{grid-row:1 / span 2}
+.brand{align-self:end;justify-self:start;font-weight:500;font-size:1.2rem;letter-spacing:.02em;color:var(--name);text-decoration:none;line-height:1.3}
+.lockup .nav{align-self:start}
+
+.hero{text-align:center}
+.hero .nav{justify-content:center;column-gap:1.6rem;margin-bottom:1.6rem}
+.hero h1{margin-top:1.5rem;font-size:clamp(2rem,1.3rem + 3.6vw,3.1rem);letter-spacing:.02em;color:var(--name)}
+.hero p{margin-top:.4rem;font-weight:300;font-size:clamp(1.1rem,1rem + .6vw,1.35rem);color:var(--ice)}
+.band--home{--arc:2.75rem;padding-bottom:calc(var(--arc) + 2.25rem)}
+
+@media (max-width:22.4rem){
+  .globe--mark{width:3.75rem}
+  .lockup{column-gap:.75rem}
+  .lockup .nav{column-gap:.8rem;font-size:.875rem}
+}
+@media (min-width:40rem){
+  .nav{display:flex;flex-wrap:wrap;column-gap:1.75rem}
+  .hero .nav{margin-bottom:2.25rem}
+}
+@media (min-width:52rem){
+  .lockup{grid-template-columns:auto auto 1fr}
+  .lockup .globe{grid-row:auto}
+  .brand{align-self:center;font-size:1.3rem}
+  .lockup .nav{align-self:center;justify-self:end}
+  .globe--mark{width:4.25rem}
+}
+
+/* ---------- the page ---------- */
+main{padding-block:2.25rem 4.5rem}
+.text{max-width:40rem}
+.title{font-size:clamp(2.15rem,1.6rem + 2.6vw,3.1rem);letter-spacing:-.01em}
+.lead{margin-top:.9rem;font-weight:300;font-size:clamp(1.3rem,1.1rem + 1.05vw,1.65rem);line-height:1.42;color:var(--ocean);text-wrap:pretty}
+.home-lead{margin-top:.25rem}
+.sec{margin-top:3.75rem}
+.sec > h2{font-size:1.55rem}
+.sec > h2 + *{margin-top:1rem}
+.text p + p,.text p + ul,.text ul + p{margin-top:1rem}
+.note{color:var(--soft);font-size:.9375rem}
+
+/* plain lists: the lotus's light as the mark */
+.points li{position:relative;padding-left:1.35rem}
+.points li + li{margin-top:.6rem}
+.points li::before{content:"";position:absolute;left:0;top:.68em;width:.45rem;height:.45rem;border-radius:50%;background:var(--gold)}
+
+/* where it stands: the one panel on every page */
+.stands{margin-top:3.75rem;padding:1.35rem 1.5rem 1.5rem;border-radius:.9rem;background:var(--mist);max-width:40rem}
+.stands h2{font-size:1.15rem}
+.stands p,.stands ul{margin-top:.6rem}
+.stands li + li{margin-top:.35rem}
+.stands b{font-weight:500;color:var(--ocean)}
+
+/* ---------- home: the ventures ---------- */
+.venture{display:grid;gap:1.1rem 2.75rem;align-items:center;padding-block:2rem;border-top:1px solid var(--line)}
+.venture:last-child{border-bottom:1px solid var(--line)}
+.venture h3{font-size:1.45rem}
+.venture h3 a{color:inherit;text-decoration:none}
+.venture h3 a:hover{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.2em}
+.venture p{margin-top:.6rem}
+.venture .note{margin-top:.5rem}
+.pic{display:grid;place-items:center;aspect-ratio:4 / 3;border-radius:.9rem;overflow:hidden;background:var(--mist)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic--draw img{object-fit:contain;padding:1.1rem 1.1rem .9rem}
+.pic--coffee{background:#FAF6F0}
+.pic--coffee svg{width:36%;height:auto}
+@media (min-width:46rem){
+  .venture{grid-template-columns:minmax(0,5fr) minmax(0,6fr);padding-block:2.5rem}
+  .venture:nth-child(even) .pic{order:2}
+}
+
+/* theory, architecture, enterprise: three steps on one line */
+.trio{display:grid;gap:0;margin-top:1.5rem;counter-reset:step}
+.trio li{position:relative;padding:0 0 1.6rem 1.9rem}
+.trio li::before{content:"";position:absolute;left:0;top:.5rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--glow);box-shadow:0 0 0 2px var(--gold)}
+.trio li::after{content:"";position:absolute;left:.3rem;top:1.5rem;bottom:-.2rem;width:1.5px;background:var(--line)}
+.trio li:last-child{padding-bottom:0}
+.trio li:last-child::after{display:none}
+.trio .role{display:block;color:var(--soft);font-size:.9375rem}
+.trio .what{display:block;font-weight:500;font-size:1.25rem;color:var(--ocean);line-height:1.3}
+.trio p{margin-top:.35rem}
+@media (min-width:46rem){
+  .trio{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2rem}
+  .trio li{padding:1.75rem 0 0 0}
+  .trio li::before{top:0}
+  .trio li::after{left:1.2rem;right:-2rem;top:.32rem;bottom:auto;width:auto;height:1.5px}
+}
+
+/* ---------- water ---------- */
+.waters{display:grid;gap:2.75rem 1.75rem;margin-top:2.5rem}
+.water img{display:block;width:100%;border-radius:.9rem;background:var(--mist)}
+.water h2{margin-top:1.1rem;font-size:1.45rem}
+.water .sub{color:var(--soft);font-size:.9375rem}
+.water p + p{margin-top:.6rem}
+.water h2 + p,.water .sub + p{margin-top:.6rem}
+@media (min-width:46rem){.waters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- coffee, wood, homes ---------- */
+.plate{margin-top:2.5rem;border-radius:.9rem;background:var(--mist);overflow:hidden}
+.plate img,.plate svg{display:block;width:100%;height:auto}
+.plate--draw{padding:1.25rem 1.25rem 1rem}
+.plate--coffee{background:#FAF6F0;display:grid;place-items:center;padding:2.25rem 1rem}
+.plate--coffee svg{width:min(42%,11rem)}
+figcaption{margin-top:.7rem;color:var(--soft);font-size:.9375rem;max-width:40rem}
+
+.design{display:grid;gap:1.25rem 2.75rem;align-items:center;padding-block:2.25rem;border-top:1px solid var(--line)}
+.design:first-of-type{margin-top:2.5rem}
+.design h2{font-size:1.45rem}
+.design p{margin-top:.6rem}
+.design .plate{margin-top:0}
+.design .plate--tower{padding-inline:14%}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.25rem;margin-top:1.1rem;font-variant-numeric:tabular-nums}
+.facts dt{color:var(--soft);font-size:.875rem}
+.facts dd{font-weight:500;font-size:1.2rem;color:var(--ocean);line-height:1.3}
+@media (min-width:46rem){
+  .design{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+  .design:nth-of-type(even) .plate{order:2}
+  .design .plate--tower{padding-inline:18%}
+}
+
+/* ---------- the foot ---------- */
+.foot{--arc:2.25rem;position:relative;overflow:hidden;color:var(--ice);background:linear-gradient(180deg,var(--night),var(--night-top));padding:calc(var(--arc) + 2.25rem) 0 2.5rem;font-size:.9375rem}
+.foot::before{content:"";position:absolute;left:-7%;right:-7%;top:calc(var(--arc) * -1);height:calc(var(--arc) * 2);border-radius:50%;background:var(--paper);box-shadow:0 0 0 1.5px rgba(207,221,236,.85),0 0 30px 5px rgba(126,168,214,.32)}
+.foot a{color:inherit;text-underline-offset:.22em}
+.foot a:hover{color:#fff}
+.foot__grid{display:grid;gap:1.75rem 3rem}
+.foot__name{font-weight:500;font-size:1.15rem;letter-spacing:.02em;color:var(--name)}
+.foot p{margin-top:.45rem;max-width:30rem}
+.foot ul{display:grid;gap:.3rem}
+.foot h2{font-size:.9375rem;font-weight:400;color:#93A7BE;margin-bottom:.45rem}
+.foot .when{margin-top:2rem;color:#93A7BE}
+@media (min-width:46rem){.foot__grid{grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,3fr)}}
+
+@media (prefers-reduced-motion:reduce){
+  .globe video{display:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
