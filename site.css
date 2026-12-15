@@ -162,15 +162,23 @@ figcaption{margin-top:.7rem;color:var(--soft);font-size:.9375rem;max-width:40rem
 .design p{margin-top:.6rem}
 .design .plate{margin-top:0}
 .design .plate--tower{padding-inline:14%}
-/* the villa's render: a tall picture shown whole, with its note under it */
+/* the homes: each design's render, a tall picture shown whole, and its floor plans, which open larger */
 .shot{max-width:25rem;min-width:0}
 .shot .plate{background:#2A2230}
+.plan{margin-top:1.75rem}
+.plan a{display:block;border-radius:.9rem}
+.plan img{display:block;width:100%;height:auto;border-radius:.9rem;background:var(--mist)}
+.plans{display:grid;gap:1.75rem 2rem;margin-top:.75rem}
+.plans .plan{margin-top:0}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1.25rem;margin-top:1.1rem;font-variant-numeric:tabular-nums}
 .facts dt{color:var(--soft);font-size:.875rem}
 .facts dd{font-weight:500;font-size:1.2rem;color:var(--ocean);line-height:1.3}
 @media (min-width:46rem){
   .design{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
-  .design--villa{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+  .design--photo{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+  .design--photo:nth-of-type(even){grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+  .design--photo:nth-of-type(even) > .shot{order:2;justify-self:end}
+  .plans{grid-column:1 / -1;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   .design:nth-of-type(even) .plate{order:2}
   .design .plate--tower{padding-inline:18%}
 }
