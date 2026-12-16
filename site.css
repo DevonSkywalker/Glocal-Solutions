@@ -250,6 +250,11 @@ figcaption{margin-top:.7rem;color:var(--soft);font-size:.9375rem;max-width:40rem
   .sec--how > .w3{grid-row:5}
 }
 
+/* the kit sheet on the Homes page: a tall picture, kept to a readable width */
+.kit{max-width:30rem;margin:0}
+.kit .plate{margin-top:1.25rem;background:#3F2F4A}
+.kit img{display:block;width:100%;height:auto}
+
 /* ---------- about: the three as one picture, beside the words ----------
    Added to site.css only where the build places the Trinity Venn diagram (see TRINITY_PICTURE in build_site.py).
    The picture is a dark card, 4:5, on its own ground #0A1019. Narrow screens: the line, the picture, the three
