@@ -255,6 +255,20 @@ figcaption{margin-top:.7rem;color:var(--soft);font-size:.9375rem;max-width:40rem
 .kit .plate{margin-top:1.25rem;background:#3F2F4A}
 .kit img{display:block;width:100%;height:auto}
 
+/* the numbered points under a many-circles drawing: the numbers answer the numbers on the drawing */
+.neg{list-style:none;margin:1rem 0 0;padding:0;counter-reset:neg}
+.neg li{counter-increment:neg;position:relative;padding-left:2.15rem}
+.neg li + li{margin-top:.7rem}
+.neg li::before{content:counter(neg);position:absolute;left:0;top:.12em;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ocean);color:#fff;font-size:.8125rem;font-weight:500;display:grid;place-items:center}
+.neg b{font-weight:500}
+.how-home .text > p + p{margin-top:.8rem}
+/* a plan to download */
+.dl{margin-top:1.1rem}
+.dl a{display:inline-block;margin-right:.75rem;padding:.6rem 1.05rem;border:1.5px solid var(--land);border-radius:.6rem;font-weight:500;text-decoration:none;color:var(--ocean)}
+.dl a:hover,.dl a:focus-visible{background:var(--mist)}
+.dl .note{display:inline-block;margin-top:.5rem}
+.how-home .text > .note{margin-top:1rem}
+
 /* ---------- about: the three as one picture, beside the words ----------
    Added to site.css only where the build places the Trinity Venn diagram (see TRINITY_PICTURE in build_site.py).
    The picture is a dark card, 4:5, on its own ground #0A1019. Narrow screens: the line, the picture, the three
