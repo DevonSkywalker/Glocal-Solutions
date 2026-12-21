@@ -269,6 +269,14 @@ figcaption{margin-top:.7rem;color:var(--soft);font-size:.9375rem;max-width:40rem
 .dl .note{display:inline-block;margin-top:.5rem}
 .how-home .text > .note{margin-top:1rem}
 
+/* the Glocal Water film: set wide like the pictures, on the logo's night sky until it plays */
+.film video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;border-radius:.9rem;background:var(--night)}
+/* the film's words, folded away under it */
+.words{margin-top:1.1rem;max-width:40rem}
+.words summary{width:max-content;max-width:100%;cursor:pointer;font-weight:500;color:var(--ocean)}
+.words summary:hover{color:var(--land)}
+.words p{margin-top:.75rem}
+
 /* ---------- about: the three as one picture, beside the words ----------
    Added to site.css only where the build places the Trinity Venn diagram (see TRINITY_PICTURE in build_site.py).
    The picture is a dark card, 4:5, on its own ground #0A1019. Narrow screens: the line, the picture, the three
