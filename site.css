@@ -198,6 +198,8 @@ figcaption{margin-top:.7rem;color:var(--soft);font-size:.9375rem;max-width:40rem
 .foot p{margin-top:.45rem;max-width:30rem}
 .foot ul{display:grid;gap:.3rem}
 .foot h2{font-size:.9375rem;font-weight:400;color:#93A7BE;margin-bottom:.45rem}
+.foot .foot__contact{margin-top:.9rem}
+.foot__contact a{overflow-wrap:anywhere}
 .foot .when{margin-top:2rem;color:#93A7BE}
 @media (min-width:46rem){.foot__grid{grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,3fr)}}
 
